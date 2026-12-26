@@ -6,21 +6,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Droplets,
   ExternalLink,
   Facebook,
-  Hammer,
   Instagram,
   Mail,
   MapPin,
   MessageCircle,
-  PaintBucket,
   Pencil,
   Phone,
   Plus,
   Search,
   Star,
-  Wrench,
   X,
 } from 'lucide-react';
 import {
@@ -34,7 +30,6 @@ import {
   GALLERY_PHOTOS,
   PRODUCT_CATEGORIES,
   ProductCategoryId,
-  QUICK_SERVICES,
   REVIEW_SUMMARY,
   STORE_FAQS,
   StoreProfile,
@@ -375,9 +370,11 @@ export default function App() {
                       className="hidden sm:block h-[1px] flex-1 bg-gradient-to-r from-transparent to-brand-gold/65"
                       aria-hidden="true"
                     />
-                    <p className="text-[11px] sm:text-xs font-semibold tracking-[0.17em] uppercase text-[#ffd64d] flex flex-wrap items-center justify-center gap-1.5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)] whitespace-nowrap">
+                    <p className="text-[10.5px] sm:text-xs font-semibold tracking-[0.11em] sm:tracking-[0.16em] uppercase text-[#ffd64d] flex flex-wrap items-center justify-center gap-1.5 text-center text-balance drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
                       <MapPin className="w-3.5 h-3.5 shrink-0 text-emerald-300" />
-                      <span>{storeProfile.address}, {storeProfile.cityRegion} · Authorized Happilac Dealer</span>
+                      <span>
+                        {storeProfile.address}, {storeProfile.cityRegion.split(',')[0].trim()} · Happilac Dealer
+                      </span>
                     </p>
                     <span
                       className="hidden sm:block h-[1px] flex-1 bg-gradient-to-l from-transparent to-brand-gold/65"
@@ -452,87 +449,41 @@ export default function App() {
               </div>
             </div>
           </div>
-
-          {/* Interactive 4-Column Quick Department Strip */}
-          <div className="relative border-t border-line bg-white">
-            <div className="max-w-[1380px] mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line">
-              {QUICK_SERVICES.map((svc, idx) => {
-                const Icon =
-                  idx === 0
-                    ? PaintBucket
-                    : idx === 1
-                    ? Droplets
-                    : idx === 2
-                    ? Wrench
-                    : Hammer;
-                return (
-                  <button
-                    key={svc.id}
-                    type="button"
-                    onClick={() => handleExploreCategory(svc.id)}
-                    className="group text-left py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0 flex items-center gap-3.5 hover:bg-canvas/70 transition-colors"
-                  >
-                    <span className="w-10 h-10 rounded-xl bg-royal-50 text-royal-800 group-hover:bg-brand-green group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
-                      <Icon className="w-5 h-5" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-bold text-royal-950 group-hover:text-brand-green transition-colors truncate">
-                        {svc.title}
-                      </span>
-                      <span className="block text-xs text-ink-muted truncate mt-0.5">
-                        {svc.subtitle}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
           <div className="h-[3px] w-full shop-accent-stripe" aria-hidden="true" />
         </section>
 
         {/* 2. ABOUT US — Crisp White Canvas + Happilac Paints Studio Showcase (no duplicate storefront photo) */}
         <section id="about" className="py-20 lg:py-28 bg-surface">
           <div className="max-w-[1380px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <Reveal className="lg:col-span-6 space-y-6">
+            <Reveal className="lg:col-span-6 space-y-5">
               <div className="space-y-2">
                 <p className="text-xs font-semibold text-brand-green uppercase tracking-[0.12em]">
                   About Our Store
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-royal-950 text-balance leading-tight">
-                  A Complete Destination for Paints, Hardware &amp; Custom Steelcraft
+                  Paints, Hardware &amp; Steelwork
                 </h2>
                 <p className="font-urdu text-royal-800 text-xl font-semibold pt-1">
                   سانگلہ پینٹ اور عمومی ہارڈ ویئر سٹور
                 </p>
               </div>
 
-              <p className="text-base text-ink-secondary leading-relaxed max-w-xl">
-                Serving homeowners, builders, and contractors in <strong>Hajiabad, Faisalabad</strong>, we supply genuine <strong>Happilac Paints</strong>, full 16L paint drums, brushes and rollers, water motors, tank drums, designer entrance doors, handles, locks, door stands, fancy taps, showers, and complete bathroom and kitchen hardware under one trusted roof.
+              <p className="text-base text-ink-secondary leading-relaxed max-w-lg">
+                Your trusted store in <strong>Hajiabad, Faisalabad</strong> for genuine <strong>Happilac Paints</strong>, sanitary fittings, locks, water motors, iron doors, and custom fridge jali.
               </p>
 
-              <p className="text-base text-ink-muted leading-relaxed max-w-xl">
-                Alongside ready showroom stock in multiple contemporary finishes, our workshop fabricates custom iron doors, gates, safety grills, structural steel frames, and made-to-measure refrigerator wire racks (fridge jali) built exactly to your dimensions.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4 border-t border-line">
+              <div className="grid grid-cols-3 gap-4 pt-4 border-t border-line">
                 <div>
                   <p className="text-sm font-bold text-royal-900">Retail &amp; Wholesale</p>
-                  <p className="text-xs text-ink-muted mt-1 leading-relaxed">
-                    Honest pricing for single homes and bulk contractor orders.
-                  </p>
+                  <p className="text-xs text-ink-muted mt-0.5">Single &amp; bulk rates</p>
                 </div>
                 <div>
                   <p className="text-sm font-bold text-royal-900">Shade Matching</p>
-                  <p className="text-xs text-ink-muted mt-1 leading-relaxed">
-                    Full Happilac Weather Shield, emulsion, and enamel shade guidance.
-                  </p>
+                  <p className="text-xs text-ink-muted mt-0.5">Full Happilac range</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-royal-900">In-House Welding</p>
-                  <p className="text-xs text-ink-muted mt-1 leading-relaxed">
-                    Custom iron doors, gates, grills, and fridge jali made to size.
-                  </p>
+                  <p className="text-sm font-bold text-royal-900">Custom Welding</p>
+                  <p className="text-xs text-ink-muted mt-0.5">Doors &amp; fridge jali</p>
                 </div>
               </div>
             </Reveal>
