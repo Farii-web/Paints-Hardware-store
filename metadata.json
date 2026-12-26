@@ -1,0 +1,6 @@
+{
+  "name": "Sangla Paint & Hardware Store",
+  "description": "Complete inventory management, stock tracking, custom fridge jali orders, and point-of-sale billing dashboard for Sangla Paint & Hardware Store.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

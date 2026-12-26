@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-urdu: "Noto Nastaliq Urdu", system-ui, serif;
+
+  /* Exact palette sampled from the real shop signboard photo */
+  --color-royal-950: #0e0836;
+  --color-royal-900: #160d54;
+  --color-royal-800: #261487;
+  --color-royal-700: #3520a8;
+  --color-royal-600: #4934be;
+  --color-royal-100: #ece9fb;
+  --color-royal-50: #f5f4fc;
+
+  --color-brand-green: #0b8e4a;
+  --color-brand-green-dark: #08743b;
+  --color-brand-green-soft: #16b364;
+  --color-brand-teal: #0f6b4e;
+  --color-brand-gold: #f5c518;
+
+  --color-canvas: #f5f6fb;
+  --color-surface: #ffffff;
+  --color-ink: #130f2d;
+  --color-ink-secondary: #434060;
+  --color-ink-muted: #6c6885;
+  --color-line: #e4e2f0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-urdu {
+    font-family: var(--font-urdu);
+    line-height: 1.9;
+  }
+}
+
+/* Signboard-inspired tricolor hairline accent stripe (Green + Gold + Royal Indigo) */
+.shop-accent-stripe {
+  background: linear-gradient(90deg, #0b8e4a 0%, #0b8e4a 42%, #f5c518 42%, #f5c518 58%, #261487 58%, #261487 100%);
+}
+
+/* Glassmorphism surfaces tuned for Royal Indigo & Light Canvas */
+.glass-nav-indigo {
+  background: rgba(20, 11, 78, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Seamless feathered blend for the floating paintbrush & glossy paint ribbon */
+.brand-brush-blend {
+  mask-image: radial-gradient(ellipse 72% 84% at 50% 47%, #000 54%, rgba(0, 0, 0, 0.85) 68%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 84% at 50% 47%, #000 54%, rgba(0, 0, 0, 0.85) 68%, transparent 98%);
+}
+
+.glass-dark-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Signature Green Primary Button (matches signboard swoosh & awning) */
+.btn-brand-green {
+  background: linear-gradient(135deg, #0e9f54 0%, #08743b 100%);
+  color: #ffffff;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brand-green:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -8px rgba(11, 142, 74, 0.5);
+}
+
+.btn-brand-green:active {
+  transform: translateY(0);
+}
+
+/* Signature Royal Indigo Button */
+.btn-royal {
+  background: linear-gradient(135deg, #2d1a9c 0%, #1d116c 100%);
+  color: #ffffff;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-royal:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -8px rgba(38, 20, 135, 0.45);
+}
+
+/* Subtle loading bar */
+@keyframes loaderProgress {
+  0% { transform: scaleX(0); }
+  75% { transform: scaleX(0.92); }
+  100% { transform: scaleX(1); }
+}
+
+.animate-loader-bar {
+  transform-origin: left center;
+  animation: loaderProgress 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-rise {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-hero-rise-delay-1 {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.animate-hero-rise-delay-2 {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+.animate-hero-rise-delay-3 {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f6fb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5c0e4;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #261487;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-review-marquee {
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.review-marquee-wrap:hover .animate-review-marquee {
+  animation-play-state: paused;
+}
+
+/* Tactile click/touch feedback on every button & link — plays once and stops cleanly */
+@keyframes touchPop {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.95); }
+  72% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.is-touch-pop {
+  animation: touchPop 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth section entrance wave when any nav or anchor button is touched */
+@keyframes sectionTouchEnter {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(0, 24px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.is-section-entering > div,
+.is-section-entering > section > div {
+  animation: sectionTouchEnter 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.is-section-entering .grid > * {
+  animation: cardSlideIn 0.56s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.is-section-entering .grid > *:nth-child(1) { animation-delay: 40ms; }
+.is-section-entering .grid > *:nth-child(2) { animation-delay: 90ms; }
+.is-section-entering .grid > *:nth-child(3) { animation-delay: 140ms; }
+.is-section-entering .grid > *:nth-child(4) { animation-delay: 190ms; }
+.is-section-entering .grid > *:nth-child(5) { animation-delay: 240ms; }
+.is-section-entering .grid > *:nth-child(6) { animation-delay: 290ms; }
+.is-section-entering .grid > *:nth-child(n + 7) { animation-delay: 320ms; }
+
+/* Staggered card entrance when switching product or gallery filters */
+@keyframes cardSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-card-enter > * {
+  animation: cardSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-card-enter > *:nth-child(1) { animation-delay: 0ms; }
+.animate-card-enter > *:nth-child(2) { animation-delay: 55ms; }
+.animate-card-enter > *:nth-child(3) { animation-delay: 110ms; }
+.animate-card-enter > *:nth-child(4) { animation-delay: 165ms; }
+.animate-card-enter > *:nth-child(5) { animation-delay: 220ms; }
+.animate-card-enter > *:nth-child(6) { animation-delay: 275ms; }
+.animate-card-enter > *:nth-child(n + 7) { animation-delay: 310ms; }
+
+/* Modal / Lightbox pop-in */
+@keyframes modalEnterPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnterPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* FAQ answer smooth reveal */
+@keyframes faqSlideDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-faq-enter {
+  animation: faqSlideDown 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-loader-bar,
+  .animate-hero-rise,
+  .animate-hero-rise-delay-1,
+  .animate-hero-rise-delay-2,
+  .animate-hero-rise-delay-3,
+  .animate-review-marquee,
+  .is-touch-pop,
+  .is-section-entering > div,
+  .is-section-entering > section > div,
+  .is-section-entering .grid > *,
+  .animate-card-enter > *,
+  .animate-modal-enter,
+  .animate-faq-enter {
+    animation: none !important;
+  }
+  .btn-brand-green:hover,
+  .btn-royal:hover {
+    transform: none;
+  }
+}
